@@ -189,7 +189,7 @@ const initAllApi = ({ api, state, t, props, emit, nextTick, vm, computed }) => {
   const { onConfirmDate, handleDateShow, pickerOptions } = useDatePicker({ props, state, emit, nextTick, vm })
   const { sizeChange, initFormRule } = useNumRange({ props, state, t, emit, nextTick, vm })
   const { handleConfirm, handleEditConfirm } = useCustom({ state, emit, nextTick })
-  const { initItems, watchOutsideClick, watchMouseDown, watchMouseMove, handleClick } = useInit({ props, state })
+  const { initItems, watchOutsideClick, watchMouseDown, watchMouseMove, handleClick } = useInit({ props, state, emit })
 
   const isShowClose = computed(() => props.modelValue.length || state.propItem.label || state.inputValue)
 

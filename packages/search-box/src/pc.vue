@@ -144,7 +144,8 @@
                   :name="state.prevItem.slotName"
                   v-bind="{
                     showDropdown: () => showDropdown(state),
-                    onConfirm: handleConfirm
+                    onConfirm: handleConfirm,
+                    state
                   }"
                   @click.stop
                 ></slot>
