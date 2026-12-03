@@ -249,9 +249,9 @@ export default {
       },
       desc: {
         'zh-CN':
-          " 通过  item.type = 'custom'   开启自定义二级下拉面板功能，并在 item.slotName  自定义对应的二级面板插槽名，对应的编辑态自定义面板插槽名为 `${item.slotName}-edit` 。 ",
+          " 通过  item.type = 'custom'   开启自定义二级下拉面板功能，并在 item.slotName  自定义对应的二级面板插槽名，对应的编辑态自定义面板插槽名为 `${item.slotName}-edit` 。 插槽作用域中提供  state ，可通过  state.prevItem  获取当前激活类别的完整配置项。 ",
         'en-US':
-          " Use  item.type = 'custom'  to enable the function of customizing the level-2 drop-down panel and customize the slot name of the level-2 panel in  item.slotName . The slot name of the corresponding customized panel in editing state is  `${item.slotName}-edit` . "
+          " Use  item.type = 'custom'  to enable the function of customizing the level-2 drop-down panel and customize the slot name of the level-2 panel in  item.slotName . The slot name of the corresponding customized panel in editing state is  `${item.slotName}-edit` . The slot scope provides  state , and you can get the full config of the active category through  state.prevItem . "
       },
       codeFiles: ['custom-panel.vue']
     },
@@ -262,8 +262,10 @@ export default {
         'en-US': 'Events'
       },
       desc: {
-        'zh-CN': ' 通过  first-level-select   监听第一层级选择事件。 ',
-        'en-US': ' Listen to the first-level selection event through   first-level-select  . '
+        'zh-CN':
+          ' 通过  first-level-select   监听第一层级选择事件。当只选了类别还未生成标签时，重新点击输入框展开该类别面板也会触发此事件，可据此获取当前类别并更新选项。 ',
+        'en-US':
+          ' Listen to the first-level selection event through   first-level-select  . When only a category is selected without generating a tag, clicking the input box again to reopen the panel of that category also triggers this event, so you can get the current category and update options. '
       },
       codeFiles: ['events.vue']
     },

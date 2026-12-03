@@ -1,7 +1,7 @@
 import { showDropdown, showPopover } from '../utils/dropdown.ts'
 import { hasTagItem } from '../utils/tag.ts'
 
-export function useInit({ props, state }) {
+export function useInit({ props, state, emit }) {
   const initItems = () => {
     state.groupItems = {}
     state.recordItems.forEach((item) => {
@@ -41,6 +41,9 @@ export function useInit({ props, state }) {
   const handleClick = (e) => {
     const { backupPrevItem, prevItem } = state
     e.stopPropagation()
+    // 点击前面板的显隐状态（showDropdown 打开是异步置 true）：仅面板从关闭到重新打开时才补发事件，
+    // 避免面板已展开时反复点击输入框导致重复触发
+    const willOpen = !state.visible
     if (props.editable) {
       state.popoverVisible = false
       state.currentEditValue = []
@@ -56,6 +59,12 @@ export function useInit({ props, state }) {
       showDropdown(state, false)
     } else {
       showDropdown(state)
+    }
+
+    // 只选了类别还未生成 tag 时，点击输入框重新展开该类别面板：补发 first-level-select
+    // 把当前激活的类别 field 带给业务，使“仅选类别”场景也能拿到类别并更新选项
+    if (willOpen && state.propItem.label && state.prevItem?.field !== undefined) {
+      emit('first-level-select', state.prevItem.field)
     }
   }
 
